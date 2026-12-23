@@ -1,0 +1,50 @@
+# Crash report form — field IDs match the crash report window URL parameters.
+name: Crash report
+description: File Download Manager closed unexpectedly or stopped responding, and its crash report window opened this form.
+labels: [bug, crash]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sending this. **The crash report window filled this in**: please drag its `.txt` report file into the **Report** box below.
+        No crash window? Use the [Bug report](https://github.com/filedownloadmanager/file-download-manager/issues/new?template=bug.yml) form instead.
+  - type: input
+    id: signature
+    attributes:
+      label: Signature
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: What happened
+      description: "crash, panic (an internal error), freeze (stopped responding) or exit."
+  - type: input
+    id: version
+    attributes:
+      label: FDM version
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: System
+  - type: input
+    id: os-version
+    attributes:
+      label: System version
+  - type: input
+    id: install
+    attributes:
+      label: Installed with
+  - type: textarea
+    id: what
+    attributes:
+      label: What you were doing
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      render: text
+    validations:
+      required: true

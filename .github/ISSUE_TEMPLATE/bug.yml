@@ -1,0 +1,103 @@
+# Bug report form — field IDs match Help -> Report a problem pre-filled URL parameters.
+name: Bug report
+description: Something in File Download Manager doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. **Help → Report a problem** in File Download Manager opens this form with your version and system already filled in.
+  - type: input
+    id: os
+    attributes:
+      label: System
+      description: "Windows 11, Windows 10, or Other."
+      placeholder: Windows 11
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: System version
+      description: Windows version and build.
+      placeholder: Windows 11 24H2 (26100)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FDM version
+      description: Help → About File Download Manager shows it.
+      placeholder: "0.1.0-beta"
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: Installed with
+      description: "The installer (setup.exe), The portable zip, or The plain zip."
+      placeholder: The installer (setup.exe)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Part of FDM
+      options:
+        - Downloads (speed, resuming, errors)
+        - Browser extension
+        - Video downloads
+        - Torrents
+        - Queues and the Scheduler
+        - The window, menus and dialogs
+        - Languages and translations
+        - Installing, updating or removing FDM
+        - Command line or MCP server
+        - Something else
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: For a problem with the browser extension or the Download video button.
+      placeholder: Chrome, Edge, Brave, Firefox
+  - type: input
+    id: language
+    attributes:
+      label: FDM's language
+      placeholder: en
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: An address that shows the problem helps a lot, if it isn't private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or screenshots
+      description: |
+        A download's recent events: hover over its **Status** in the list. Drag screenshots in here.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you send it
+      options:
+        - label: I looked through the [open issues](https://github.com/filedownloadmanager/file-download-manager/issues) and this one isn't there yet.
+          required: true
